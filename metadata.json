@@ -1,0 +1,6 @@
+{
+  "name": "ReyLa - Private Watch Party",
+  "description": "ReyLa («ریلا») — a private watch-party space for exactly two people with realtime sync and voice, running on Cloudflare Workers.",
+  "requestFramePermissions": ["microphone", "camera", "display-capture"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

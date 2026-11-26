@@ -1,0 +1,91 @@
+@import "@fontsource-variable/vazirmatn";
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+:root {
+  --color-bg: #0A0A0F;
+  --color-surface: #13131A;
+  --color-surface-2: #1B1B25;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #F2F2F7;
+  --color-muted: #9B9BB0;
+  --color-accent: #FF5C7A;
+  --color-success: #3DD68C;
+  --color-warning: #F5B84B;
+  --color-danger: #FF6B6B;
+
+  font-family: 'Vazirmatn Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+/* Timecodes and seekbars keep Latin numbers and LTR */
+.font-timecode {
+  font-family: 'Inter Variable', monospace, sans-serif;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glass backdrop */
+.glass-panel {
+  background: rgba(12, 12, 18, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-pill {
+  background: rgba(19, 19, 26, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Disable text selection during video controls interaction */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Mobile Safe Areas and Touch Enhancements */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.px-safe {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Hide scrollbar on mobile horizontal shelves */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

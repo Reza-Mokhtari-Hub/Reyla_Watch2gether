@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "together",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/ws"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "ROOM",
+        "class_name": "Room"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Room"
+      ]
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "vars": {
+    "APP_ENV": "production",
+    "DO_LOCATION_HINT": ""
+  },
+  "observability": {
+    "enabled": true
+  }
+  // Optional Cloudflare R2 binding for custom profile avatars (falls back cleanly to DO SQLite if not bound):
+  // ,"r2_buckets": [{ "binding": "AVATARS", "bucket_name": "reyla-avatars" }]
+}

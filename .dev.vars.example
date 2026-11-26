@@ -1,0 +1,36 @@
+# ReyLa («ریلا») - Cloudflare Workers local environment secrets
+# Copy this file to .dev.vars for local testing with wrangler or vite:
+# cp .dev.vars.example .dev.vars
+# NEVER commit .dev.vars to Git.
+
+# Local Vite dev mode override (production enforces APP_ENV="production" in wrangler.jsonc)
+APP_ENV="development"
+ALLOW_CROSS_SITE_COOKIE="true"
+
+# OPTIONAL: Shared gate password override.
+# Leave unset to let the first visitor set the room password directly in the browser UI.
+# SITE_PASSWORD=""
+
+# OPTIONAL: Geographical location hint for Durable Object creation
+# Choices: wnam, enam, sam, weur, eeur, apac, oc, afr, me
+DO_LOCATION_HINT=""
+
+# OPTIONAL: Time scaling for testing timeouts (e.g. 0.01 makes 10-min timers fire in 6 seconds)
+TIME_SCALE="1"
+
+# OPTIONAL: Static TURN server configuration (leave empty to run on STUN only)
+# TURN_URLS="turn:turn.example.com:3478?transport=udp,turn:turn.example.com:3478?transport=tcp"
+# TURN_USERNAME="user"
+# TURN_CREDENTIAL="password"
+
+# OPTIONAL: Cloudflare Realtime TURN credentials (leave empty if not using Cloudflare Calls TURN)
+# TURN_KEY_ID=""
+# TURN_KEY_API_TOKEN=""
+
+# OPTIONAL: Web Push VAPID credentials (P-256 ECDSA URL-safe Base64)
+# VAPID_PUBLIC_KEY=""
+# VAPID_PRIVATE_KEY=""
+# VAPID_SUBJECT="mailto:you@example.com"
+
+# OPTIONAL: TMDB API v3 Key or v4 Read Access Token (server-side only, never exposed to client)
+# TMDB_API_KEY=""
